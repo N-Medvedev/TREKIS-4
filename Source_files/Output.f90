@@ -3959,7 +3959,7 @@ subroutine make_output_folder(used_target, numpar, bunch)
    type(atomic_data), dimension(:), allocatable :: Periodic_table ! this is an internal module variable
    !-------------------------------
    ! 1) Check if user specified the name:
-   if (LEN(trim(adjustl(numpar%output_name)))) then   ! user-defined name
+   if (LEN(trim(adjustl(numpar%output_name))) > 0) then   ! user-defined name
       File_name = numpar%output_name
    else ! use default name:
       ! Output directory name will contain the target name:
@@ -4008,7 +4008,7 @@ subroutine make_output_folder(used_target, numpar, bunch)
    endif ! (LEN(trim(adjustl(numpar%output_name))))
 
    ! 2) Check if user wants to add anything to the name:
-   if (LEN(trim(adjustl(numpar%output_add)))) then   ! user-defined marker
+   if (LEN(trim(adjustl(numpar%output_add))) > 0) then   ! user-defined marker
       File_name = trim(adjustl(File_name))//'_'//numpar%output_add
    endif
    

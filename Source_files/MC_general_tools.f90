@@ -3142,39 +3142,51 @@ subroutine extend_MC_array_poly(Prtcl)
       allocate(SHI::Prtcl_temp(siz))
    end select
    
-   Prtcl_temp(:)%active = Prtcl(:)%active
-   Prtcl_temp(:)%generation = Prtcl(:)%generation
-   Prtcl_temp(:)%in_target = Prtcl(:)%in_target
-   Prtcl_temp(:)%origin = Prtcl(:)%origin
-   Prtcl_temp(:)%Ekin = Prtcl(:)%Ekin 
-   Prtcl_temp(:)%t0 = Prtcl(:)%t0
-   Prtcl_temp(:)%ti = Prtcl(:)%ti
-   Prtcl_temp(:)%t_sc = Prtcl(:)%t_sc
-   Prtcl_temp(:)%R(1) = Prtcl(:)%R(1) 
-   Prtcl_temp(:)%R(2) = Prtcl(:)%R(2) 
-   Prtcl_temp(:)%R(3) = Prtcl(:)%R(3) 
-   Prtcl_temp(:)%S(1) = Prtcl(:)%S(1) 
-   Prtcl_temp(:)%S(2) = Prtcl(:)%S(2) 
-   Prtcl_temp(:)%S(3) = Prtcl(:)%S(3) 
-   Prtcl_temp(:)%V(1) = Prtcl(:)%V(1) 
-   Prtcl_temp(:)%V(2) = Prtcl(:)%V(2) 
-   Prtcl_temp(:)%V(3) = Prtcl(:)%V(3) 
-   Prtcl_temp(:)%SV(1) = Prtcl(:)%SV(1) 
-   Prtcl_temp(:)%SV(2) = Prtcl(:)%SV(2) 
-   Prtcl_temp(:)%SV(3) = Prtcl(:)%SV(3) 
-   Prtcl_temp(:)%R0(1) = Prtcl(:)%R0(1) 
-   Prtcl_temp(:)%R0(2) = Prtcl(:)%R0(2)
-   Prtcl_temp(:)%R0(3) = Prtcl(:)%R0(3) 
-   Prtcl_temp(:)%S0(1) = Prtcl(:)%S0(1) 
-   Prtcl_temp(:)%S0(2) = Prtcl(:)%S0(2) 
-   Prtcl_temp(:)%S0(3) = Prtcl(:)%S0(3) 
-   Prtcl_temp(:)%V0(1) = Prtcl(:)%V0(1) 
-   Prtcl_temp(:)%V0(2) = Prtcl(:)%V0(2) 
-   Prtcl_temp(:)%V0(3) = Prtcl(:)%V0(3) 
-   Prtcl_temp(:)%SV0(1) =Prtcl(:)%SV0(1)
-   Prtcl_temp(:)%SV0(2) =Prtcl(:)%SV0(2)
-   Prtcl_temp(:)%SV0(3) =Prtcl(:)%SV0(3)
-   Prtcl_temp(:)%Mass = Prtcl(:)%Mass
+   do j = 1, siz
+      Prtcl_temp(j)%active = Prtcl(j)%active
+      Prtcl_temp(j)%generation = Prtcl(j)%generation
+      Prtcl_temp(j)%in_target = Prtcl(j)%in_target
+      Prtcl_temp(j)%origin = Prtcl(j)%origin
+      Prtcl_temp(j)%Ekin = Prtcl(j)%Ekin
+      Prtcl_temp(j)%t0 = Prtcl(j)%t0
+      Prtcl_temp(j)%ti = Prtcl(j)%ti
+      Prtcl_temp(j)%t_sc = Prtcl(j)%t_sc
+      Prtcl_temp(j)%R(:) = Prtcl(j)%R(:)
+      !Prtcl_temp(j)%R(1) = Prtcl(j)%R(1)
+      !Prtcl_temp(j)%R(2) = Prtcl(j)%R(2)
+      !Prtcl_temp(j)%R(3) = Prtcl(j)%R(3)
+      Prtcl_temp(j)%S(:) = Prtcl(j)%S(:)
+      !Prtcl_temp(j)%S(1) = Prtcl(j)%S(1)
+      !Prtcl_temp(j)%S(2) = Prtcl(j)%S(2)
+      !Prtcl_temp(j)%S(3) = Prtcl(j)%S(3)
+      Prtcl_temp(j)%V(:) = Prtcl(j)%V(:)
+      !Prtcl_temp(j)%V(1) = Prtcl(j)%V(1)
+      !Prtcl_temp(j)%V(2) = Prtcl(j)%V(2)
+      !Prtcl_temp(j)%V(3) = Prtcl(j)%V(3)
+      Prtcl_temp(j)%SV(:) = Prtcl(j)%SV(:)
+      !Prtcl_temp(j)%SV(1) = Prtcl(j)%SV(1)
+      !Prtcl_temp(j)%SV(2) = Prtcl(j)%SV(2)
+      !Prtcl_temp(j)%SV(3) = Prtcl(j)%SV(3)
+      Prtcl_temp(j)%R0(:) = Prtcl(j)%R0(:)
+      !Prtcl_temp(j)%R0(1) = Prtcl(j)%R0(1)
+      !Prtcl_temp(j)%R0(2) = Prtcl(j)%R0(2)
+      !Prtcl_temp(j)%R0(3) = Prtcl(j)%R0(3)
+      Prtcl_temp(j)%S0(:) = Prtcl(j)%S0(:)
+      !Prtcl_temp(j)%S0(1) = Prtcl(j)%S0(1)
+      !Prtcl_temp(j)%S0(2) = Prtcl(j)%S0(2)
+      !Prtcl_temp(j)%S0(3) = Prtcl(j)%S0(3)
+      Prtcl_temp(j)%V0(:) = Prtcl(j)%V0(:)
+      !Prtcl_temp(j)%V0(1) = Prtcl(j)%V0(1)
+      !Prtcl_temp(j)%V0(2) = Prtcl(j)%V0(2)
+      !Prtcl_temp(j)%V0(3) = Prtcl(j)%V0(3)
+      Prtcl_temp(j)%SV0(:) =Prtcl(j)%SV0(:)
+      !Prtcl_temp(j)%SV0(1) =Prtcl(j)%SV0(1)
+      !Prtcl_temp(j)%SV0(2) =Prtcl(j)%SV0(2)
+      !Prtcl_temp(j)%SV0(3) =Prtcl(j)%SV0(3)
+      Prtcl_temp(j)%Mass = Prtcl(j)%Mass
+   enddo
+
+
    select type (Prtcl_temp)	! which particle array that should become
       type is (Electron)
          call copy_MC_electron_array(Prtcl_temp, Prtcl) ! below
@@ -3189,10 +3201,12 @@ subroutine extend_MC_array_poly(Prtcl)
    end select
   
    siz2 = 2*siz
+
+   ! To extend the array:
+   deallocate(Prtcl)
+
    select type (Prtcl_temp)   ! which particle array that should become
    type is (Photon)
-      ! Extend the array:
-      deallocate(Prtcl)
       allocate(Photon::Prtcl(siz2))
    type is (Electron)
       allocate(Electron::Prtcl(siz2))
@@ -3206,39 +3220,50 @@ subroutine extend_MC_array_poly(Prtcl)
       allocate(SHI::Prtcl(siz2))
    end select
    ! Copy the data back into the arrays:
-   Prtcl(1:siz)%active = Prtcl_temp(1:siz)%active
-   Prtcl(1:siz)%generation = Prtcl_temp(1:siz)%generation
-   Prtcl(1:siz)%in_target = Prtcl_temp(1:siz)%in_target
-   Prtcl(1:siz)%origin = Prtcl_temp(1:siz)%origin
-   Prtcl(1:siz)%Ekin = Prtcl_temp(1:siz)%Ekin 
-   Prtcl(1:siz)%t0 = Prtcl_temp(1:siz)%t0
-   Prtcl(1:siz)%ti = Prtcl_temp(1:siz)%ti
-   Prtcl(1:siz)%t_sc = Prtcl_temp(1:siz)%t_sc
-   Prtcl(1:siz)%R(1) = Prtcl_temp(1:siz)%R(1)
-   Prtcl(1:siz)%R(2) = Prtcl_temp(1:siz)%R(2)
-   Prtcl(1:siz)%R(3) = Prtcl_temp(1:siz)%R(3)
-   Prtcl(1:siz)%S(1) = Prtcl_temp(1:siz)%S(1) 
-   Prtcl(1:siz)%S(2) = Prtcl_temp(1:siz)%S(2) 
-   Prtcl(1:siz)%S(3) = Prtcl_temp(1:siz)%S(3) 
-   Prtcl(1:siz)%V(1) = Prtcl_temp(1:siz)%V(1) 
-   Prtcl(1:siz)%V(2) = Prtcl_temp(1:siz)%V(2) 
-   Prtcl(1:siz)%V(3) = Prtcl_temp(1:siz)%V(3) 
-   Prtcl(1:siz)%SV(1) = Prtcl_temp(1:siz)%SV(1) 
-   Prtcl(1:siz)%SV(2) = Prtcl_temp(1:siz)%SV(2) 
-   Prtcl(1:siz)%SV(3) = Prtcl_temp(1:siz)%SV(3) 
-   Prtcl(1:siz)%R0(1) = Prtcl_temp(1:siz)%R0(1) 
-   Prtcl(1:siz)%R0(2) = Prtcl_temp(1:siz)%R0(2) 
-   Prtcl(1:siz)%R0(3) = Prtcl_temp(1:siz)%R0(3) 
-   Prtcl(1:siz)%S0(1) = Prtcl_temp(1:siz)%S0(1) 
-   Prtcl(1:siz)%S0(2) = Prtcl_temp(1:siz)%S0(2) 
-   Prtcl(1:siz)%S0(3) = Prtcl_temp(1:siz)%S0(3) 
-   Prtcl(1:siz)%V0(1) = Prtcl_temp(1:siz)%V0(1) 
-   Prtcl(1:siz)%V0(2) = Prtcl_temp(1:siz)%V0(2) 
-   Prtcl(1:siz)%V0(3) = Prtcl_temp(1:siz)%V0(3) 
-   Prtcl(1:siz)%SV0(1) =Prtcl_temp(1:siz)%SV0(1)
-   Prtcl(1:siz)%SV0(2) =Prtcl_temp(1:siz)%SV0(2)
-   Prtcl(1:siz)%SV0(3) =Prtcl_temp(1:siz)%SV0(3)
-   Prtcl(1:siz)%Mass = Prtcl_temp(1:siz)%Mass
+   do j = 1, siz
+      Prtcl(j)%active = Prtcl_temp(j)%active
+      Prtcl(j)%generation = Prtcl_temp(j)%generation
+      Prtcl(j)%in_target = Prtcl_temp(j)%in_target
+      Prtcl(j)%origin = Prtcl_temp(j)%origin
+      Prtcl(j)%Ekin = Prtcl_temp(j)%Ekin
+      Prtcl(j)%t0 = Prtcl_temp(j)%t0
+      Prtcl(j)%ti = Prtcl_temp(j)%ti
+      Prtcl(j)%t_sc = Prtcl_temp(j)%t_sc
+      Prtcl(j)%R(:) = Prtcl_temp(j)%R(:)
+      !Prtcl(j)%R(1) = Prtcl_temp(j)%R(1)
+      !Prtcl(j)%R(2) = Prtcl_temp(j)%R(2)
+      !Prtcl(j)%R(3) = Prtcl_temp(j)%R(3)
+      Prtcl(j)%S(:) = Prtcl_temp(j)%S(:)
+      !Prtcl(j)%S(1) = Prtcl_temp(j)%S(1)
+      !Prtcl(j)%S(2) = Prtcl_temp(j)%S(2)
+      !Prtcl(j)%S(3) = Prtcl_temp(j)%S(3)
+      Prtcl(j)%V(:) = Prtcl_temp(j)%V(:)
+      !Prtcl(j)%V(1) = Prtcl_temp(j)%V(1)
+      !Prtcl(j)%V(2) = Prtcl_temp(j)%V(2)
+      !Prtcl(j)%V(3) = Prtcl_temp(j)%V(3)
+      Prtcl(j)%SV(:) = Prtcl_temp(j)%SV(:)
+      !Prtcl(j)%SV(1) = Prtcl_temp(j)%SV(1)
+      !Prtcl(j)%SV(2) = Prtcl_temp(j)%SV(2)
+      !Prtcl(j)%SV(3) = Prtcl_temp(j)%SV(3)
+      Prtcl(j)%R0(:) = Prtcl_temp(j)%R0(:)
+      !Prtcl(j)%R0(1) = Prtcl_temp(j)%R0(1)
+      !Prtcl(j)%R0(2) = Prtcl_temp(j)%R0(2)
+      !Prtcl(j)%R0(3) = Prtcl_temp(j)%R0(3)
+      Prtcl(j)%S0(:) = Prtcl_temp(j)%S0(:)
+      !Prtcl(j)%S0(1) = Prtcl_temp(j)%S0(1)
+      !Prtcl(j)%S0(2) = Prtcl_temp(j)%S0(2)
+      !Prtcl(j)%S0(3) = Prtcl_temp(j)%S0(3)
+      Prtcl(j)%V0(:) = Prtcl_temp(j)%V0(:)
+      !Prtcl(j)%V0(1) = Prtcl_temp(j)%V0(1)
+      !Prtcl(j)%V0(2) = Prtcl_temp(j)%V0(2)
+      !Prtcl(j)%V0(3) = Prtcl_temp(j)%V0(3)
+      Prtcl(j)%SV0(:) =Prtcl_temp(j)%SV0(:)
+      !Prtcl(j)%SV0(1) =Prtcl_temp(j)%SV0(1)
+      !Prtcl(j)%SV0(2) =Prtcl_temp(j)%SV0(2)
+      !Prtcl(j)%SV0(3) =Prtcl_temp(j)%SV0(3)
+      Prtcl(j)%Mass = Prtcl_temp(j)%Mass
+   enddo
+
    select type (Prtcl)  ! which particle array that should become
       type is (Electron)
          call copy_MC_electron_array(Prtcl(1:siz), Prtcl_temp(1:siz)) ! below
@@ -3263,79 +3288,114 @@ end subroutine extend_MC_array_poly
 pure subroutine copy_MC_SHI_array(array1, array2)
    type(SHI), dimension(:), intent(inout) :: array1
    class(Particle), dimension(:), intent(inout) :: array2
+   !---------
+   integer :: j, siz
+
+   siz = size(array1)
+
    select type (array2)   ! which particle array that should become
       type is (SHI)
-         array1(:)%Z = array2(:)%Z
-         array1(:)%Name = array2(:)%Name
-         array1(:)%Zeff = array2(:)%Zeff
-         array1(:)%Meff = array2(:)%Meff
-         array1(:)%A(1) = array2(:)%A(1) 
-         array1(:)%A(2) = array2(:)%A(2) 
-         array1(:)%A(3) = array2(:)%A(3) 
-         array1(:)%Force(1) = array2(:)%Force(1) 
-         array1(:)%Force(2) = array2(:)%Force(2) 
-         array1(:)%Force(3) = array2(:)%Force(3) 
+         do j = 1, siz
+            array1(j)%Z = array2(j)%Z
+            array1(j)%Name = array2(j)%Name
+            array1(j)%Zeff = array2(j)%Zeff
+            array1(j)%Meff = array2(j)%Meff
+            array1(j)%A(1) = array2(j)%A(1)
+            array1(j)%A(2) = array2(j)%A(2)
+            array1(j)%A(3) = array2(j)%A(3)
+            array1(j)%Force(1) = array2(j)%Force(1)
+            array1(j)%Force(2) = array2(j)%Force(2)
+            array1(j)%Force(3) = array2(j)%Force(3)
+         enddo
    endselect
 end subroutine copy_MC_SHI_array
 
 pure subroutine copy_MC_atom_array(array1, array2)
    type(Atom), dimension(:), intent(inout) :: array1
    class(Particle), dimension(:), intent(inout) :: array2
+   !---------
+   integer :: j, siz
+
+   siz = size(array1)
+
    select type (array2)   ! which particle array that should become
       type is (Atom)
-         array1(:)%Z = array2(:)%Z 
-         array1(:)%Name = array2(:)%Name 
-         array1(:)%A(1) = array2(:)%A(1) 
-         array1(:)%A(2) = array2(:)%A(2) 
-         array1(:)%A(3) = array2(:)%A(3) 
-         array1(:)%Force(1) = array2(:)%Force(1) 
-         array1(:)%Force(2) = array2(:)%Force(2) 
-         array1(:)%Force(3) = array2(:)%Force(3) 
+         do j = 1, siz
+            array1(j)%Z = array2(j)%Z
+            array1(j)%Name = array2(j)%Name
+            array1(j)%A(1) = array2(j)%A(1)
+            array1(j)%A(2) = array2(j)%A(2)
+            array1(j)%A(3) = array2(j)%A(3)
+            array1(j)%Force(1) = array2(j)%Force(1)
+            array1(j)%Force(2) = array2(j)%Force(2)
+            array1(j)%Force(3) = array2(j)%Force(3)
+         enddo
    endselect
 end subroutine copy_MC_atom_array
          
 pure subroutine copy_MC_hole_array(array1, array2)
    type(Hole), dimension(:), intent(inout) :: array1
    class(Particle), dimension(:), intent(inout) :: array2
+   !---------
+   integer :: j, siz
+
+   siz = size(array1)
+
    select type (array2)   ! which particle array that should become
       type is (Hole)
-         array1(:)%A(1) = array2(:)%A(1) 
-         array1(:)%A(2) = array2(:)%A(2) 
-         array1(:)%A(3) = array2(:)%A(3) 
-         array1(:)%Force(1) = array2(:)%Force(1) 
-         array1(:)%Force(2) = array2(:)%Force(2) 
-         array1(:)%Force(3) = array2(:)%Force(3) 
-         array1(:)%KOA = array2(:)%KOA
-         array1(:)%Sh = array2(:)%Sh 
-         array1(:)%valent = array2(:)%valent
+         do j = 1, siz
+            array1(j)%A(1) = array2(j)%A(1)
+            array1(j)%A(2) = array2(j)%A(2)
+            array1(j)%A(3) = array2(j)%A(3)
+            array1(j)%Force(1) = array2(j)%Force(1)
+            array1(j)%Force(2) = array2(j)%Force(2)
+            array1(j)%Force(3) = array2(j)%Force(3)
+            array1(j)%KOA = array2(j)%KOA
+            array1(j)%Sh = array2(j)%Sh
+            array1(j)%valent = array2(j)%valent
+         enddo
    endselect
 end subroutine copy_MC_hole_array
 
 pure subroutine copy_MC_positron_array(array1, array2)
    type(Positron), dimension(:), intent(inout) :: array1
    class(Particle), dimension(:), intent(inout) :: array2
+   !---------
+   integer :: j, siz
+
+   siz = size(array1)
+
    select type (array2)   ! which particle array that should become
       type is (Positron)
-         array1(:)%A(1) = array2(:)%A(1) 
-         array1(:)%A(2) = array2(:)%A(2) 
-         array1(:)%A(3) = array2(:)%A(3) 
-         array1(:)%Force(1) = array2(:)%Force(1) 
-         array1(:)%Force(2) = array2(:)%Force(2) 
-         array1(:)%Force(3) = array2(:)%Force(3) 
+         do j = 1, siz
+            array1(j)%A(1) = array2(j)%A(1)
+            array1(j)%A(2) = array2(j)%A(2)
+            array1(j)%A(3) = array2(j)%A(3)
+            array1(j)%Force(1) = array2(j)%Force(1)
+            array1(j)%Force(2) = array2(j)%Force(2)
+            array1(j)%Force(3) = array2(j)%Force(3)
+         enddo
    endselect
 end subroutine copy_MC_positron_array
 
 pure subroutine copy_MC_electron_array(array1, array2)
    type(Electron), dimension(:), intent(inout) :: array1
    class(Particle), dimension(:), intent(inout) :: array2
+   !---------
+   integer :: j, siz
+
+   siz = size(array1)
+
    select type (array2)   ! which particle array that should become
       type is (Electron)
-         array1(:)%A(1) = array2(:)%A(1) 
-         array1(:)%A(2) = array2(:)%A(2) 
-         array1(:)%A(3) = array2(:)%A(3) 
-         array1(:)%Force(1) = array2(:)%Force(1) 
-         array1(:)%Force(2) = array2(:)%Force(2) 
-         array1(:)%Force(3) = array2(:)%Force(3) 
+         do j = 1, siz
+            array1(j)%A(1) = array2(j)%A(1)
+            array1(j)%A(2) = array2(j)%A(2)
+            array1(j)%A(3) = array2(j)%A(3)
+            array1(j)%Force(1) = array2(j)%Force(1)
+            array1(j)%Force(2) = array2(j)%Force(2)
+            array1(j)%Force(3) = array2(j)%Force(3)
+         enddo
    endselect
 end subroutine copy_MC_electron_array
 
