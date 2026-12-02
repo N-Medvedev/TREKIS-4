@@ -302,7 +302,7 @@ subroutine write_gnuplot_script_ending_new(FN, File_name, path_sep)
    else ! it is linux
       write(FN, '(a)') 'reset'
       write(FN, '(a)') '" | gnuplot '
-      call system('chmod +x '//trim(adjustl(File_name))) ! make the output-script executable
+      CALL execute_command_line('chmod +x '//trim(adjustl(File_name))) ! make the output-script executable
    endif
 end subroutine write_gnuplot_script_ending_new
 

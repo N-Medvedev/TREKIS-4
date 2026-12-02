@@ -101,7 +101,7 @@ character(100) ::   m_python_MFP, m_python_Se, &
 
 
 ! code version:
-character(30), parameter :: m_TREKIS_version = 'TREKIS-4 (version 10.11.2026)'
+character(30), parameter :: m_TREKIS_version = 'TREKIS-4 (version 02.12.2026)'
 
 
 ! All output file names:
@@ -2704,13 +2704,19 @@ subroutine printout_Se_and_ranges(used_target, numpar, bunch)
          ! Create a directory for MFPs:
          Path = trim(adjustl(numpar%output_path))//numpar%path_sep//trim(adjustl(m_folder_MFP))//trim(adjustl(used_target%Material(i)%Name))
          inquire(DIRECTORY=trim(adjustl(Path)),exist=file_exist)    ! check if input file excists
+#ifdef __GFORTRAN__
+            inquire(FILE=trim(adjustl(Path)), exist=file_exist)
+#else
+            inquire(DIRECTORY=trim(adjustl(Path)),exist=file_exist)     ! check if input file excists
+#endif
+
          if (.not.file_exist) then ! to make sure that such a folder is present (even if empty)
             ! Create a new directory for output files:
             command='mkdir '//trim(adjustl(Path))  ! to create a folder use this command
 #ifdef _OPENMP
             iret = system(command)   ! create the folder
 #else
-            call system(command)   ! create the folder
+            CALL execute_command_line(command)   ! create the folder
 #endif
          endif
          
@@ -3032,14 +3038,20 @@ subroutine printout_MFPs(used_target, numpar, bunch)
       TRGT:do i = 1, used_target%NOC ! for all targets
          ! Create a directory for MFPs:
          Path = trim(adjustl(numpar%output_path))//numpar%path_sep//trim(adjustl(m_folder_MFP))//trim(adjustl(used_target%Material(i)%Name))
-         inquire(DIRECTORY=trim(adjustl(Path)),exist=file_exist)    ! check if input file excists
+         !inquire(DIRECTORY=trim(adjustl(Path)),exist=file_exist)    ! check if input file excists
+#ifdef __GFORTRAN__
+         inquire(FILE=trim(adjustl(Path)), exist=file_exist)
+#else
+         inquire(DIRECTORY=trim(adjustl(Path)),exist=file_exist)     ! check if input file excists
+#endif
+
          if (.not.file_exist) then ! to make sure that such a folder is present (even if empty)
             ! Create a new directory for output files:
             command='mkdir '//trim(adjustl(Path))  ! to create a folder use this command
 #ifdef _OPENMP
             iret = system(command)   ! create the folder
 #else
-            call system(command)   ! create the folder
+            CALL execute_command_line(command)   ! create the folder
 #endif
          endif
          
@@ -3865,7 +3877,7 @@ subroutine execute_all_gnuplots(numpar, out_path)
 #ifdef _OPENMP
    iret = system(trim(adjustl(command)))   ! execute the command to save file names in the temp file
 #else
-   call system(trim(adjustl(command))) ! execute the command to save file names in the temp file
+   CALL execute_command_line(trim(adjustl(command))) ! execute the command to save file names in the temp file
 #endif
    
    ! Open the files with gnuplot script names:
@@ -3901,8 +3913,8 @@ subroutine execute_all_gnuplots(numpar, out_path)
          iret = system( '@echo off' )   ! create the folder
          iret = system(trim(adjustl(call_slash))//' '//trim(adjustl(All_files(i))))   ! create the folder
 #else
-         call system( '@echo off' )
-         call system(trim(adjustl(call_slash))//' '//trim(adjustl(All_files(i))))
+         CALL execute_command_line( '@echo off' )
+         CALL execute_command_line(trim(adjustl(call_slash))//' '//trim(adjustl(All_files(i))))
 #endif
          
       enddo
@@ -3912,8 +3924,8 @@ subroutine execute_all_gnuplots(numpar, out_path)
          iret = system( '#!/bin/bash' )
          iret = system(trim(adjustl(call_slash))//trim(adjustl(All_files(i))))
 #else
-         call system( '#!/bin/bash' )
-         call system(trim(adjustl(call_slash))//trim(adjustl(All_files(i))))
+         CALL execute_command_line( '#!/bin/bash' )
+         CALL execute_command_line(trim(adjustl(call_slash))//trim(adjustl(All_files(i))))
 #endif
          
       enddo
@@ -4003,12 +4015,23 @@ subroutine make_output_folder(used_target, numpar, bunch)
    ! Check if directory with the same name already exists. If yes, add a number at the end:
    File_name2 = File_name
    i = 0
-   inquire(DIRECTORY=trim(adjustl(File_name2)),exist=file_exist)    ! check if input file excists
+   !inquire(DIRECTORY=trim(adjustl(File_name2)),exist=file_exist)    ! check if input file excists
+#ifdef __GFORTRAN__
+   inquire(FILE=trim(adjustl(File_name2)), exist=file_exist)
+#else
+   inquire(DIRECTORY=trim(adjustl(File_name2)),exist=file_exist)     ! check if input file excists
+#endif
+
    do while (file_exist)
       i = i + 1
       write(ch1,'(i6)') i
       write(File_name2,'(a,a,a)') trim(adjustl(File_name)), '_v', trim(adjustl(ch1))
-      inquire(DIRECTORY=trim(adjustl(File_name2)),exist=file_exist)    ! check if input file excists
+      !inquire(DIRECTORY=trim(adjustl(File_name2)),exist=file_exist)    ! check if input file excists
+#ifdef __GFORTRAN__
+      inquire(FILE=trim(adjustl(File_name2)), exist=file_exist)
+#else
+      inquire(DIRECTORY=trim(adjustl(File_name2)),exist=file_exist)     ! check if input file excists
+#endif
    enddo
    ! Save the output direcory name:
    numpar%output_path = File_name2
@@ -4018,7 +4041,7 @@ subroutine make_output_folder(used_target, numpar, bunch)
 #ifdef _OPENMP
    iret = system(trim(adjustl(command)))    ! create the folder
 #else
-   CALL system(command)	! create the folder
+   CALL execute_command_line(command)	! create the folder
 #endif
    
    ! Copy the input parameters files into this folder, to store all the details for reproducibility:

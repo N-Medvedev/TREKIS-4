@@ -53,11 +53,18 @@ subroutine get_CDF(numpar, used_target, Err)
 
          ! Check if folder for this element already exists:
          folder_with_cdf = trim(adjustl(folder))//path_sep//trim(adjustl(Element%Name))
+         !inquire(DIRECTORY=trim(adjustl(folder_with_cdf)),exist=file_exist)    ! check if input file excists
+#ifdef __GFORTRAN__
+         inquire(FILE=trim(adjustl(folder_with_cdf)), exist=file_exist)
+#else
          inquire(DIRECTORY=trim(adjustl(folder_with_cdf)),exist=file_exist)    ! check if input file excists
+#endif
+
          if (.not.file_exist) then	! to make sure that such a folder is present (even if empty)
             ! Create a new directory for output files:
             command='mkdir '//trim(adjustl(folder_with_cdf))	! to create a folder use this command
-            CALL system(command)	! create the folder
+            !CALL system(command)	! create the folder
+            CALL execute_command_line(command) ! create the folder
          endif
          !-------------------------------------
          ! Get MFPs and CDFs for each shell:
