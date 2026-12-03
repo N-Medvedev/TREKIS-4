@@ -476,7 +476,23 @@ subroutine unix_unlimiting()	! set unlimited memory in UNIX systems, and set spe
 end subroutine unix_unlimiting
 
 
-subroutine Path_separator(path_sep)	! fine which path separator is used in your environment, it defines your OS 	(Windows vs Linux)
+subroutine Path_separator(path_sep)
+    CHARACTER(len=1), intent(out) :: path_sep   ! path separator
+    !-------------------------
+    character(len=1024) :: windir
+    integer :: stat
+
+    call get_environment_variable("WINDIR", windir, status=stat)
+
+    if (stat == 0) then ! Windows
+        path_sep = '\'
+    else                ! Not Windows
+        path_sep = '/'
+    endif
+end subroutine Path_separator
+
+
+subroutine Path_separator_OLD(path_sep)	! fine which path separator is used in your environment, it defines your OS 	(Windows vs Linux)
    CHARACTER(len=1), intent(out) :: path_sep
    CHARACTER(len = 100) :: path
    CALL get_environment_variable("PATH",path)
@@ -488,7 +504,7 @@ subroutine Path_separator(path_sep)	! fine which path separator is used in your 
        path_sep = ''
        print*, 'Path separator is not defined'	!Unknown OS
    endif 
-end subroutine Path_separator
+end subroutine Path_separator_OLD
 
 
 END MODULE Dealing_with_files
