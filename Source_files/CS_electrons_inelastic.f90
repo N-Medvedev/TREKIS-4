@@ -970,7 +970,7 @@ subroutine CDF_total_CS_nonrel(numpar, sigma, Se, Ekin, Mass, Zeff, Ip, T_target
    real(8) :: eps, Wmax, Wmin, M_in, Mc2, mtc2, mass_temp, Eplasmon, dE, E_cur, E_cur0, E_cur1, ddEdx
    real(8) :: sigma1, sigma0, sigma2, sigma_cur, dEdx1, dEdx0, dEdx2, dEdx_cur
    real(8) :: dEdx, prefact, Tfact0, Tfact1, Tfact2, dsigma_max, dE_test
-   real(8) :: E_start, E_end, E_low, E_high
+   real(8) :: E_start, E_end, E_low, E_high, dE_min
    integer :: n
    
 !    if (present(hw_phonon)) then
@@ -1066,8 +1066,9 @@ subroutine CDF_total_CS_nonrel(numpar, sigma, Se, Ekin, Mass, Zeff, Ip, T_target
 
             ! Change integration step as needed by change of the energy:
             if (present(hw_phonon)) then ! For phonons, use small min_dE:
+               dE_min = 1.0d-5
                dE = remap_energy_step(E_cur, n, numpar%CDF_CS_method, &
-                    G=CDF%Gamma, E0=CDF%E0, E0_min=E_start, E0_max=E_end, dE_min=1.0e-5)  ! module "CS_general_tools" CORRECT
+                    G=CDF%Gamma, E0=CDF%E0, E0_min=E_start, E0_max=E_end, dE_min=dE_min)  ! module "CS_general_tools" CORRECT
             else ! for inelastic scattering, use defult min_dE
                dE = remap_energy_step(E_cur, n, numpar%CDF_CS_method, &
                     G=CDF%Gamma, E0=CDF%E0, E0_min=E_start, E0_max=E_end)  ! module "CS_general_tools" CORRECT
@@ -1203,7 +1204,7 @@ subroutine CDF_setting_dE_grid(numpar, sigma, Ekin, Mass, Zeff, Ip, T_target, CD
    real(8) :: eps, Wmax, Wmin, M_in, Mc2, mtc2, mass_temp, Eplasmon, dE, E_cur, E_cur0, E_cur1, ddEdx
    real(8) :: sigma1, sigma0, sigma2, sigma_cur, dEdx1, dEdx0, dEdx2, dEdx_cur
    real(8) :: dEdx, prefact, Tfact0, Tfact1, Tfact2, dsigma_max, dE_test
-   real(8) :: E_start, E_end, E_low, E_high
+   real(8) :: E_start, E_end, E_low, E_high, dE_min
    integer :: n
 
 !    if (present(hw_phonon)) then
@@ -1299,8 +1300,9 @@ subroutine CDF_setting_dE_grid(numpar, sigma, Ekin, Mass, Zeff, Ip, T_target, CD
 
             ! Change integration step as needed by change of the energy:
             if (present(hw_phonon)) then ! For phonons, use small min_dE:
+               dE_min = 1.0d-5
                dE = remap_energy_step(E_cur, n, numpar%CDF_CS_method, &
-                    G=CDF%Gamma, E0=CDF%E0, E0_min=E_start, E0_max=E_end, dE_min=1.0e-5)  ! module "CS_general_tools" CORRECT
+                    G=CDF%Gamma, E0=CDF%E0, E0_min=E_start, E0_max=E_end, dE_min=dE_min)  ! module "CS_general_tools" CORRECT
             else ! for inelastic scattering, use defult min_dE
                dE = remap_energy_step(E_cur, n, numpar%CDF_CS_method, &
                     G=CDF%Gamma, E0=CDF%E0, E0_min=E_start, E0_max=E_end)  ! module "CS_general_tools" CORRECT
