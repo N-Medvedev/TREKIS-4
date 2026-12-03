@@ -131,7 +131,10 @@ subroutine Total_copmlex_CDF(Material, numpar, hw, hq, complex_CDF, photon, Shel
       ! add core shells:
       do j = 1, Nshl ! for all shells
          Part_CDF = dcmplx(0.0d0,0.0d0)   ! to restart
-         if ( (.not.Material%Elements(Nat)%valent(Nshl)) .or. (.not.allocated(Material%CDF_valence%A)) )  then ! core shell, or no VB
+
+         !print*, 'Total_copmlex_CDF', i, j, size(Material%Elements(Nat)%valent)
+
+         if ( (.not.Material%Elements(i)%valent(j)) .or. (.not.allocated(Material%CDF_valence%A)) )  then ! core shell, or no VB
             ! Get CDF corresponding to Ritchie-Howie loss function for this shell:
             ! 1) Get real and imaginary parts of the loss function:
             call construct_CDF(Part_CDF, Material, Mass, i, j, hw, hq, &
@@ -141,10 +144,10 @@ subroutine Total_copmlex_CDF(Material, numpar, hw, hq, complex_CDF, photon, Shel
             if (present(Shell_CDF)) then ! save for each shell separately
                if (.not.allocated(Shell_CDF(i)%CDF)) then
                   allocate(Shell_CDF(i)%CDF(Nshl))
-                  Shell_CDF(i)%CDF(Nshl) = dcmplx(0.0d0,0.0d0)
+                  Shell_CDF(i)%CDF(:) = dcmplx(0.0d0,0.0d0)
                endif
                !if ((i /= 1) .or. (j /= size(Target_atoms(1)%Ip))) then ! not VB, core shell:
-               if (.not.Material%Elements(Nat)%valent(Nshl)) then ! core shell
+               if (.not.Material%Elements(i)%valent(j)) then ! core shell
                   Q = (g_h*hq)**2 / (2.0d0*g_me)
                   !if (hw+Q <= Target_atoms(i)%Ip(j) ) then  ! (energy+recoin elenry) below Ip, no CDF contribution
                   if (hw+Q <= Material%Elements(i)%Ip(j) ) then  ! (energy+recoin energy) below Ip, no CDF contribution

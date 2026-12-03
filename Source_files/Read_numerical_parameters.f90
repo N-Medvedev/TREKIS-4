@@ -1732,7 +1732,7 @@ subroutine read_output_grid_coord(FN, File_name, numpar, Err, count_lines)
                
                backspace ( FN ) ! to read the line again from the file into a proper variable
                ! Read the parameters of the grid:
-               call  read_grid_parameters(FN, File_name, count_lines, grid_par, read_well, 1, 1, 1)  ! below
+               call read_grid_parameters(FN, File_name, count_lines, grid_par, read_well, 1, 1, 1)  ! below
 
                ! Create grid:
                if (grid_par%log_scale(1)) then   ! log-scale grid along R
@@ -1746,7 +1746,7 @@ subroutine read_output_grid_coord(FN, File_name, numpar, Err, count_lines)
                if (.not.grid_created) then   ! create a default grid
                   backspace ( FN ) ! to read the line again from the file into a proper variable
                   ! Read the parameters of the grid:
-                  call  read_grid_parameters(FN, File_name, count_lines, grid_par, read_well, 1, 1, 1)  ! below
+                  call read_grid_parameters(FN, File_name, count_lines, grid_par, read_well, 1, 1, 1)  ! below
                   ! Create grid:
                   if (grid_par%log_scale(1)) then   ! log-scale grid along R
                      call create_grid(grid_par%gridstart(1), grid_par%gridend(1), grid_par%gridstep(1), numpar%grids(8)%spatial_grid1, 1)  ! module "Little_subroutines"
@@ -1995,6 +1995,8 @@ subroutine read_grid_parameters(FN, File_name, count_lines, grid_par, read_well,
    
    ! Read the lines in predefined order:
    read(FN,*,IOSTAT=Reason) grid_par%log_scale(ind)  ! printout spatial data in log-scale?
+   !print*, 'step #1:', Reason, grid_par%log_scale(ind)
+
    call read_file(Reason, count_lines, read_well)	! module "Dealing_with_files"
    if (.not. read_well) then    ! incorrect parameterization provided
       write(Error_descript,'(a,i3)') 'In the file '//trim(adjustl(File_name))//' could not read line ', count_lines
@@ -2097,6 +2099,8 @@ subroutine read_grid_parameters(FN, File_name, count_lines, grid_par, read_well,
    else   ! assume 1d
    
       read(FN,*,IOSTAT=Reason) grid_par%gridstart(ind),  grid_par%gridend(ind),  grid_par%gridstep(ind)  ! start, end, step
+      !print*, 'step #2:', Reason, grid_par%gridstart(ind),  grid_par%gridend(ind),  grid_par%gridstep(ind)
+
       call read_file(Reason, count_lines, read_well)	! module "Dealing_with_files"
       if (.not. read_well) then    ! incorrect parameterization provided
          write(Error_descript,'(a,i3)') 'In the file '//trim(adjustl(File_name))//' could not read line ', count_lines
@@ -2227,9 +2231,9 @@ subroutine set_default_grid_params(numpar)
   
    ! Set defaults spatial grid parameters:
    numpar%grid_par(:)%along_axis = .false.         ! does the user what to printout the data along this axes combinations?
-   numpar%grid_par(:)%log_scale(1) = .false.       ! printout spatial grids along 3 axes in log or linear scale, for each grid index
-   numpar%grid_par(:)%log_scale(2) = .false.       ! printout spatial grids along 3 axes in log or linear scale, for each grid index
-   numpar%grid_par(:)%log_scale(3) = .false.       ! printout spatial grids along 3 axes in log or linear scale, for each grid index
+   numpar%grid_par(:)%log_scale(1) = .true.       ! printout spatial grids along 3 axes in log or linear scale, for each grid index
+   numpar%grid_par(:)%log_scale(2) = .true.       ! printout spatial grids along 3 axes in log or linear scale, for each grid index
+   numpar%grid_par(:)%log_scale(3) = .true.       ! printout spatial grids along 3 axes in log or linear scale, for each grid index
    
    ! Set defaults cartesian grids:
    numpar%grid_par(1:7)%gridstep(1) = 1.0d0            ! [A] grid step along each used axis in case of linear scales

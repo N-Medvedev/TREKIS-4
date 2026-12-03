@@ -132,6 +132,7 @@ subroutine MC_single_iteration(MC, t_lim, used_target, numpar, bunch, MD_supce, 
    ! 2) Run the MC simulation, starting from the particles with the shortest next event time:
    TIM:do while (t_shortest <= t_lim)   ! simulate as long as there are events within this timestep
 
+      !print*, 'MC-0:', KOP
       select case (KOP)    ! this particle is going to undergo an event
       case (0)  ! photon
          call MC_photon_event(used_target, numpar, MC%N_ph, MC%MC_Photons, NOP, MC, &
@@ -152,9 +153,13 @@ subroutine MC_single_iteration(MC, t_lim, used_target, numpar, bunch, MD_supce, 
          call MC_muon_event(used_target, numpar, MC%N_mu, MC%MC_Muons, NOP, MC, &
                                 MD_supce, E_mu_at, E_e, E_h)  ! module "MC_muon"
       endselect
+
+      !print*, 'MC-1:', KOP
+
       ! Check if there are still particles to perform an event within this timestep:
       call find_the_shortest_time(MC, t_shortest, KOP, NOP) ! below
 
+      !print*, 'MC-2:', KOP
 
 
       ! Check for consistency:
@@ -191,6 +196,9 @@ subroutine MC_single_iteration(MC, t_lim, used_target, numpar, bunch, MD_supce, 
          NOP_previous = NOP
          Ntot_previous = MC%N_ph
       endif
+
+      !print*, 'MC-3:', KOP
+
    enddo TIM ! while (t_shortest <= t_lim)
 end subroutine MC_single_iteration
 
