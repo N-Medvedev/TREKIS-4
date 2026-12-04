@@ -64,31 +64,37 @@ subroutine MC_photon_event(used_target, numpar, N_ph, Prtcl, NOP, MC, MD_supce, 
    ! 3) Knowing the type of event, act accordingly:
    select case(i_type)
    case (0) ! target boundary crossing
-!       print*, 'event_photon_target_boundary'
+      !print*, 'event_photon_target_boundary'
       call event_photon_target_boundary(used_target, numpar, Prtcl(NOP))   ! below
       
    case (1) ! absorption
+      !print*, 'event_photoabsorption'
+
       ! Create new electron by photon:
       call event_photoabsorption(used_target, numpar, MC, NOP, MD_supce, E_e, E_h)  ! below
       ! Photon is absorbed and disappears from the MC array:
       call remove_particle_from_MC_array(N_ph, NOP, Prtcl)  ! module "MC_general_tools"
       
    case (2) ! coherent
-!       print*, 'MC_photon_event photon elastic', N_ph, i_type
+      !print*, 'MC_photon_event photon elastic', N_ph, i_type
+
       call event_photon_elastic(used_target, numpar, MC, NOP)   ! below
       
    case (3) ! Compton
-!        print*, 'MC_photon_event photon Compton', N_ph, i_type
+      !print*, 'MC_photon_event photon Compton', N_ph, i_type
+
       call event_photon_Compton(used_target, numpar, MC, NOP, MD_supce, E_e, E_h)  ! below
       
    case (4) ! e-e+ pair creation
+      !print*, 'MC_photon_event pair production', N_ph, i_type
+
       ! Pair production by photon:
       call event_photon_pair_production(used_target, numpar, MC, NOP, MD_supce, E_e)   ! below
       ! Photon is absorbed and disappears from the MC array:
       call remove_particle_from_MC_array(N_ph, NOP, Prtcl)   ! module "MC_general_tools"
       
    case default ! simulation box boundary crossing
-!       print*, 'particle_cross_box_boundary', Prtcl(NOP)%Ekin, sqrt(SUM(Prtcl(NOP)%V(:)*Prtcl(NOP)%V(:))), Prtcl(NOP)%R(:), N_ph
+      !print*, 'particle_cross_box_boundary', Prtcl(NOP)%Ekin, sqrt(SUM(Prtcl(NOP)%V(:)*Prtcl(NOP)%V(:))), Prtcl(NOP)%R(:), N_ph
       call particle_cross_box_boundary(used_target, numpar, N_ph, NOP, Prtcl)    ! module "MC_general_tools"
 !       print*, 'MC_photon_event photon removed', N_ph, i_type
 
@@ -1124,6 +1130,7 @@ subroutine select_shell_photoabsorption(used_target, MC, NOP, KOA, NSH)
       elem_contrib = dble(Element%percentage)/N_elem   ! element contribution to this compound (e.g. in SiO2: it is 1/3 of Si, 2/3 of O)
       ! Check the atomic CSs:
       do k = 1, Element%N_shl    ! for all shells in this elements
+         !print*, 'select_shell_photoabsorption', k, size(Element%valent)
          if (.not.Element%valent(k)) then ! core orbitals
             ! For each shell, find its partial cross section:
             call interpolate_data_single(Element%Phot_absorption%E,  Element%Phot_absorption%Per_shell(k,:), Prtcl%Ekin, CS_cur) ! module "Little_subroutines"

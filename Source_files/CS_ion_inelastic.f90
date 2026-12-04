@@ -90,19 +90,32 @@ subroutine get_ion_IMFP(Material, numpar, bunch, MC, Err)
 
                ! Check if a folder for this element already exists:
                Folder_with_CS = trim(adjustl(Path))//path_sep//trim(adjustl(Element%Name))
-               inquire(DIRECTORY=trim(adjustl(Folder_with_CS)),exist=file_exist)    ! check if input file excists
+               !inquire(DIRECTORY=trim(adjustl(Folder_with_CS)),exist=file_exist)    ! check if input file excists
+#ifdef __GFORTRAN__
+               inquire(FILE=trim(adjustl(Folder_with_CS)), exist=file_exist)
+#else
+               inquire(DIRECTORY=trim(adjustl(Folder_with_CS)),exist=file_exist)     ! check if input file excists
+#endif
+
                if (.not.file_exist) then  ! to make sure that such a folder is present (even if empty)
                   ! Create a new directory for output files:
                   command='mkdir '//trim(adjustl(Folder_with_CS)) ! to create a folder use this command
-                  CALL system(command)    ! create the folder
+                  !CALL system(command)    ! create the folder
+                  CALL execute_command_line(command) ! create the folder
                endif
                ! Check if a folder for this SHI already exists:
                Folder_with_CS = trim(adjustl(Folder_with_CS))//path_sep//trim(adjustl(Ion_name))
-               inquire(DIRECTORY=trim(adjustl(Folder_with_CS)),exist=file_exist)    ! check if input file excists
+               !inquire(DIRECTORY=trim(adjustl(Folder_with_CS)),exist=file_exist)    ! check if input file excists
+#ifdef __GFORTRAN__
+               inquire(FILE=trim(adjustl(Folder_with_CS)), exist=file_exist)
+#else
+               inquire(DIRECTORY=trim(adjustl(Folder_with_CS)),exist=file_exist)     ! check if input file excists
+#endif
                if (.not.file_exist) then  ! to make sure that such a folder is present (even if empty)
                   ! Create a new directory for output files:
                   command='mkdir '//trim(adjustl(Folder_with_CS)) ! to create a folder use this command
-                  CALL system(command)    ! create the folder
+                  !CALL system(command)    ! create the folder
+                  CALL execute_command_line(command) ! create the folder
                endif
 
                !-------------------------------------

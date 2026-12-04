@@ -61,11 +61,17 @@ subroutine get_positron_IMFP(Material, numpar, Err)
          Element => Material(i)%Elements(j)	! all information about this element
          ! Check if folder for this element already exists:
          Folder_with_CS = trim(adjustl(Path))//path_sep//trim(adjustl(Element%Name))
-         inquire(DIRECTORY=trim(adjustl(Folder_with_CS)),exist=file_exist)    ! check if input file excists
+         !inquire(DIRECTORY=trim(adjustl(Folder_with_CS)),exist=file_exist)    ! check if input file excists
+#ifdef __GFORTRAN__
+         inquire(FILE=trim(adjustl(Folder_with_CS)), exist=file_exist)
+#else
+         inquire(DIRECTORY=trim(adjustl(Folder_with_CS)),exist=file_exist)     ! check if input file excists
+#endif
+
          if (.not.file_exist) then	! to make sure that such a folder is present (even if empty)
             ! Create a new directory for output files:
             command='mkdir '//trim(adjustl(Folder_with_CS))	! to create a folder use this command
-            CALL system(command)	! create the folder
+            CALL execute_command_line(command)	! create the folder
          endif
          !-------------------------------------
          write(temp_c,'(f8.1)') Material(i)%T    ! target temperature

@@ -2,7 +2,7 @@
 :: This file is part of TREKIS-4
 :: available at: https://github.com/N-Medvedev/TREKIS-4
 :: This file was written by N.Medvedev
-:: in 2018-2025
+:: in 2018-2026
 :: -----------------------------------------------------
 :: Brief notes on cmd programming :  https://ss64.com/nt/if.html
 :: -----------------------------------------------------
@@ -52,14 +52,14 @@ cd Source_files
        echo Started at: %date% %time%
        echo %Starline%
        
-       ifx.exe -c  /F9999999999 /QxHost /QaxAVX  /fpp /real-size:64 /debug:all /Od /check:all /traceback /gen-interfaces /warn:interfaces /check:bounds /fpe:0 /Qfp-stack-check /fp:precise /Qvec  %List_of_files% /standard-semantics
+       ifx.exe -c  /F9999999999 /QxHost /QaxAVX  /fpp /real-size:64 /debug:all /Od /check:all /traceback /gen-interfaces /warn:interfaces /check:bounds /fpe:0 /Qfp-stack-check /fp:precise  %List_of_files% /standard-semantics
        
        echo %Starline%
        echo Assembling compiled modules into an executable: %Program_name%
        echo Started at: %date% %time%
        echo %Starline%
        
-       ifx.exe /F9999999999 /QxHost /QaxAVX  /fpp /real-size:64 /debug:all /Od /check:all /traceback /gen-interfaces /warn:interfaces /check:bounds /fpe:0 /Qfp-stack-check /fp:precise /Qvec  *.obj   /exe:!Program_name! /standard-semantics
+       ifx.exe /F9999999999 /QxHost /QaxAVX  /fpp /real-size:64 /debug:all /Od /check:all /traceback /gen-interfaces /warn:interfaces /check:bounds /fpe:0 /Qfp-stack-check /fp:precise  *.obj   /exe:!Program_name! /standard-semantics
 
    ) ELSE (
       IF  /I "%arg1%"=="debugomp" (
@@ -71,14 +71,14 @@ cd Source_files
          echo Started at: %date% %time%
          echo %Starline%
          
-         ifx.exe -c  /F9999999999 /QxHost /QaxAVX  /fpp /Qopenmp  /real-size:64 /debug:all /Od /check:all /traceback /gen-interfaces /warn:interfaces /check:bounds /fpe:0 /Qfp-stack-check /fp:precise /Qvec  %List_of_files% /standard-semantics
+         ifx.exe -c  /F9999999999 /QxHost /QaxAVX  /fpp /Qopenmp  /real-size:64 /debug:all /Od /check:all /traceback /gen-interfaces /warn:interfaces /check:bounds /fpe:0 /Qfp-stack-check /fp:precise  %List_of_files% /standard-semantics
 
          echo %Starline%
          echo Assembling compiled modules into an executable: %Program_name%
          echo Started at: %date% %time%
          echo %Starline%
            
-         ifx.exe /F9999999999 /QxHost /QaxAVX  /fpp /Qopenmp  /real-size:64 /debug:all /Od /check:all /traceback /gen-interfaces /warn:interfaces /check:bounds /fpe:0 /Qfp-stack-check /fp:precise /Qvec  *.obj   /exe:!Program_name! /standard-semantics
+         ifx.exe /F9999999999 /QxHost /QaxAVX  /fpp /Qopenmp  /real-size:64 /debug:all /Od /check:all /traceback /gen-interfaces /warn:interfaces /check:bounds /fpe:0 /Qfp-stack-check /fp:precise  *.obj   /exe:!Program_name! /standard-semantics
 
       ) ELSE (
          IF /I %arg1%==FAST (
@@ -90,14 +90,14 @@ cd Source_files
             echo %Starline%
 
             :: List compiler options
-            ifx.exe -c /F9999999999 /fpp /Qopenmp  /real-size:64 /Od /fpe:0 /fp:precise /Qvec %List_of_files% /standard-semantics
+            ifx.exe -c /F9999999999 /fpp /Qopenmp  /real-size:64 /Od /fpe:0 /fp:precise %List_of_files% /standard-semantics
 
             echo %Starline%
             echo Assembling compiled modules into an executable: %Program_name%
             echo Started at: %date% %time%
             echo %Starline%
 
-            ifx.exe /F9999999999 /fpp /Qopenmp  /real-size:64 /Od /fpe:0 /fp:precise /Qvec *.obj   /exe:!Program_name! /standard-semantics
+            ifx.exe /F9999999999 /fpp /Qopenmp  /real-size:64 /Od /fpe:0 /fp:precise *.obj   /exe:!Program_name! /standard-semantics
 
             del *.pdb
          ) ELSE (
@@ -108,14 +108,14 @@ cd Source_files
             echo Started at: %date% %time%
             echo %Starline%
          
-            ifx.exe -c /F9999999999 /fpp /Qopenmp   /Ot /O3 /Qvec /Qipo /real-size:64 /QxHost /QaxAVX  %List_of_files% /standard-semantics
+            ifx.exe -c /F9999999999 /fpp /Qopenmp   /Ot /O3 /Qipo /real-size:64 /QxHost /QaxAVX  %List_of_files% /standard-semantics
           
             echo %Starline%
             echo Assembling compiled modules into an executable: %Program_name%
             echo Started at: %date% %time%
             echo %Starline%
           
-            ifx.exe /F9999999999 /fpp /Qopenmp   /Ot /O3 /Qvec /Qipo /real-size:64 /MP:4 /QxHost /QaxAVX   *.obj   /exe:!Program_name! /standard-semantics
+            ifx.exe /F9999999999 /fpp /Qopenmp   /Ot /O3 /Qipo /real-size:64 /MP:4 /QxHost /QaxAVX   *.obj   /exe:!Program_name! /standard-semantics
             del *.pdb
          )
       )
@@ -146,8 +146,8 @@ del source_files\%Program_name%
 :: %--------------------------------------
 ::  OTHER OPTIONS:
 
-:: ifx.exe -c /F9999999999 /fpp /Qopenmp /D OMP_inside  /O3 /Qvec /Qipo /real-size:64
+:: ifx.exe -c /F9999999999 /fpp /Qopenmp /D OMP_inside  /O3 /Qipo /real-size:64
 
-:: ifx.exe -c /F9999999999 /fpp /Qparallel /Qopt-prefetch=2 /Qopenmp /D OMP_inside  /O3 /Qvec /Qipo /libs:static /real-size:64 /threads
+:: ifx.exe -c /F9999999999 /fpp /Qparallel /Qopt-prefetch=2 /Qopenmp /D OMP_inside  /O3 /Qipo /libs:static /real-size:64 /threads
 
 :: ifx.exe -c /F9999999999 /fpp  /real-size:64 /debug:all /Od /check:all /traceback /gen-interfaces /warn:interfaces /check:bounds /fpe:0 /Qfp-stack-check /fp:precise /Qvec

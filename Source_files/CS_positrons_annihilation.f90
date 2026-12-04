@@ -53,11 +53,17 @@ subroutine get_positron_annihilation(Material, numpar, Err)
          Model_name = 'NO'   
       end select
 
-      inquire(DIRECTORY=trim(adjustl(Folder_with_CS)),exist=file_exist)    ! check if input file excists
+      !inquire(DIRECTORY=trim(adjustl(Folder_with_CS)),exist=file_exist)    ! check if input file excists
+#ifdef __GFORTRAN__
+      inquire(FILE=trim(adjustl(Folder_with_CS)), exist=file_exist)
+#else
+      inquire(DIRECTORY=trim(adjustl(Folder_with_CS)),exist=file_exist)     ! check if input file excists
+#endif
+
       if (.not.file_exist) then	! to make sure that such a folder is present (even if empty)
          ! Create a new directory for output files:
          command='mkdir '//trim(adjustl(Folder_with_CS))	! to create a folder use this command
-         CALL system(command)	! create the folder
+         CALL execute_command_line(command)	! create the folder
       endif
 
       ! For positron CSs use the same grid as for photons:

@@ -140,7 +140,13 @@ subroutine Get_targets_parameters(used_target, numpar, Err)
    TRGT:do i = 1, used_target%NOC		! number of different components of the target (layers, clusters, etc.)   
       ! Check if the folder with material parameters is present:
       Path = trim(adjustl(m_input_folder))//path_sep//trim(adjustl(m_folder_materials))
-      inquire(DIRECTORY=trim(adjustl(Path)),exist=file_exist)    ! check if input file excists
+      !inquire(DIRECTORY=trim(adjustl(Path)),exist=file_exist)    ! check if input file excists
+#ifdef __GFORTRAN__
+      inquire(FILE=trim(adjustl(Path)), exist=file_exist)
+#else
+      inquire(DIRECTORY=trim(adjustl(Path)), exist=file_exist)
+#endif
+
       if (.not.file_exist) then
          Error_descript = 'Folder '//trim(adjustl(Path))//' not found'
          call Save_error_details(Err, 1, Error_descript)	! module "Objects"
@@ -151,7 +157,13 @@ subroutine Get_targets_parameters(used_target, numpar, Err)
       endif
       ! Folder with the particular material:
       Path = trim(adjustl(Path))//path_sep//trim(adjustl(used_target%Material(i)%Name))
-      inquire(DIRECTORY=trim(adjustl(Path)),exist=file_exist)    ! check if input file excists
+      !inquire(DIRECTORY=trim(adjustl(Path)), exist=file_exist)    ! check if input file excists
+#ifdef __GFORTRAN__
+      inquire(FILE=trim(adjustl(Path)), exist=file_exist)
+#else
+      inquire(DIRECTORY=trim(adjustl(Path)), exist=file_exist)
+#endif
+
       if (.not.file_exist) then
          Error_descript = 'Folder '//trim(adjustl(Path))//' not found'
          call Save_error_details(Err, 1, Error_descript)	! module "Objects"
@@ -359,11 +371,19 @@ subroutine Get_targets_parameters(used_target, numpar, Err)
 
 !             print*, 'TEST 0: ', i, j, trim(adjustl(used_target%Material(i)%Elements(j)%Name))
 
-            inquire(DIRECTORY=trim(adjustl(folder_photons)),exist=file_exist)    ! check if input file excists
+            !inquire(DIRECTORY=trim(adjustl(folder_photons)), exist=file_exist)    ! check if input file excists
+#ifdef __GFORTRAN__
+            inquire(FILE=trim(adjustl(folder_photons)), exist=file_exist)
+#else
+            inquire(DIRECTORY=trim(adjustl(folder_photons)), exist=file_exist)    ! check if input file excists
+#endif
+
+
             if (.not.file_exist) then	! to make sure that such a folder is present (even if empty)
               ! Create a new directory for output files:
               command='mkdir '//trim(adjustl(folder_photons))	! to create a folder use this command
-              CALL system(command)	! create the folder
+              !CALL system(command)	! create the folder
+              CALL execute_command_line(command) ! create the folder
             endif
             
             ! Files with raw data:
@@ -566,7 +586,14 @@ subroutine Get_targets_parameters(used_target, numpar, Err)
       case (1)	! Include Compton:
          ! Open a file with Compton profiles:
          Path = trim(adjustl(m_input_folder))//path_sep//trim(adjustl(m_databases))
+         !inquire(DIRECTORY=trim(adjustl(Path)),exist=file_exist)    ! check if input file excists
+#ifdef __GFORTRAN__
+         inquire(FILE=trim(adjustl(Path)), exist=file_exist)
+#else
          inquire(DIRECTORY=trim(adjustl(Path)),exist=file_exist)    ! check if input file excists
+#endif
+
+
          if (.not.file_exist) then
             Error_descript = 'Folder '//trim(adjustl(Path))//' not found'
             call Save_error_details(Err, 1, Error_descript)	! module "Objects"
@@ -605,7 +632,13 @@ subroutine Get_targets_parameters(used_target, numpar, Err)
       if ( (numpar%Ph_Pairs == 1) .or. (numpar%El_Brems == 1) ) then    ! read Pair creation coefficients:
          ! Open a file with Pair creation coeffs:
          Path = trim(adjustl(m_input_folder))//path_sep//trim(adjustl(m_databases))
+         !inquire(DIRECTORY=trim(adjustl(Path)),exist=file_exist)    ! check if input file excists
+#ifdef __GFORTRAN__
+         inquire(FILE=trim(adjustl(Path)), exist=file_exist)
+#else
          inquire(DIRECTORY=trim(adjustl(Path)),exist=file_exist)    ! check if input file excists
+#endif
+
          if (.not.file_exist) then
             Error_descript = 'Folder '//trim(adjustl(Path))//' not found'
             call Save_error_details(Err, 1, Error_descript)	! module "Objects"
@@ -644,7 +677,13 @@ subroutine Get_targets_parameters(used_target, numpar, Err)
       case (1)	! Include Pair creation:
          ! Open a file with Pair creation coeffs:
          Path = trim(adjustl(m_input_folder))//path_sep//trim(adjustl(m_databases))
+         !inquire(DIRECTORY=trim(adjustl(Path)),exist=file_exist)    ! check if input file excists
+#ifdef __GFORTRAN__
+         inquire(FILE=trim(adjustl(Path)), exist=file_exist)
+#else
          inquire(DIRECTORY=trim(adjustl(Path)),exist=file_exist)    ! check if input file excists
+#endif
+
          if (.not.file_exist) then
             Error_descript = 'Folder '//trim(adjustl(Path))//' not found'
             call Save_error_details(Err, 1, Error_descript)	! module "Objects"

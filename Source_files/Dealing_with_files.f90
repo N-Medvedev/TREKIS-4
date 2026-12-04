@@ -62,7 +62,153 @@ end subroutine get_file_stat
 
 
 
-function to_lower(str) result(lower_str)
+subroutine ensure_correct_path_separator(Path, path_sep_in, no_slash)
+   character(*), intent(inout) :: Path
+   character(len=1), intent(in), optional :: path_sep_in
+   logical, intent(in), optional :: no_slash
+   !------------------------------
+   character(500) :: work_path
+   character(1) :: path_sep, wrong_path_sep, enterChar
+   integer :: i, found, last_found
+   logical :: no_slash_allowed
+
+   if (present(no_slash)) then
+      no_slash_allowed = no_slash
+   else
+      no_slash_allowed = .false.
+   endif
+
+   ! Check the operating system:
+   if (present(path_sep_in)) then
+      path_sep = path_sep_in
+   else
+      call Path_separator(path_sep)
+   endif
+
+   work_path = Path
+   Path = ''
+   Path = trim(adjustl(work_path))
+
+   ! 1) Check if there is 'ENTER' character in the path_name:
+   enterChar = ACHAR(10) ! Convert ASCII code 10 to character
+   found = INDEX(Path, enterChar)   ! intrinsic function
+   if (found > 0) then ! there is Enter character
+      work_path = Path
+      Path = ''   ! nully it to overwrite clean
+      ! Exclude Enter:
+      if (found > 1) then
+         Path = trim(adjustl(work_path(1:found-1)))//trim(adjustl(work_path(found+1:)))
+      else
+         Path = trim(adjustl(work_path(found+1:)))
+      endif
+   endif
+   !print*, 'Path-1:', trim(adjustl(Path))
+
+   ! 2) Ensure correct separator for the given OS:
+   select case (path_sep)
+   case ('/')  ! Unix-based OS
+      wrong_path_sep = '\'
+   case ('\')  ! Windows OS
+      wrong_path_sep = '/'
+   case default   !Unknown OS
+       print*, 'Unknown OS, cannot make sure path is correct'
+       wrong_path_sep = ''
+   end select
+
+   ! Find if there is a backslash (where the slash should be)
+   i = index(Path, wrong_path_sep)   ! intrinsic
+   do while (i /= 0)
+      Path = Path(1:i-1)//path_sep//Path(i+1:)
+      i = index(Path, wrong_path_sep)   ! intrinsic
+   enddo
+   !print*, 'Path-2:', trim(adjustl(Path))
+
+
+   ! 3) Sanitize (ensure no harmful characters):
+   !call sanitize_line(Path, no_slash_allowed) ! below
+   ! Sanitize filename additions only; ordinary paths must retain drive letters and "..".
+   if (no_slash_allowed) call sanitize_line(Path, no_slash_allowed) ! below
+
+   !print*, 'Path-3:', trim(adjustl(Path))
+end subroutine ensure_correct_path_separator
+
+
+
+subroutine sanitize_line(string, no_slash)
+   character(*), intent(inout) :: string     ! string to check characters in
+   logical, intent(in), optional :: no_slash
+   !---------------------------
+
+   ! Exclude special characteres that might be harmful to the system:
+   call replace_character(string, '*')   ! below
+   call replace_character(string, '$')   ! below
+   call replace_character(string, '?')   ! below
+   call replace_character(string, '>')   ! below
+   call replace_character(string, '<')   ! below
+   call replace_character(string, '|')   ! below
+   call replace_character(string, '..')   ! below
+   call replace_character(string, '@')   ! below
+   call replace_character(string, '%')   ! below
+   call replace_character(string, '"')   ! below
+   call replace_character(string, ':')   ! below
+   if (present(no_slash)) then
+      if (no_slash) then   ! exclude slash characters too
+         call replace_character(string, '\')   ! below
+         call replace_character(string, '/')   ! below
+      endif
+   endif
+end subroutine sanitize_line
+
+
+
+subroutine replace_character(string, char_to_check, signal_behavior)
+   character(*), intent(inout) :: string     ! string to check characters in
+   character(*), intent(in) :: char_to_check ! character to replace, if found
+   integer, intent(out), optional :: signal_behavior
+   !-----------------------
+   character(500) :: temp_string
+   integer :: found, Len_char_to_check
+
+   temp_string = string
+   string = ''
+   string = trim(adjustl(temp_string)) ! trim leading whitespaces
+
+   Len_char_to_check = LEN(char_to_check)
+
+   found = INDEX(string, char_to_check)   ! intrinsic function
+   if (present(signal_behavior)) signal_behavior = found ! if even one special character exists, save it
+
+   do while (found /= 0)
+      ! Replace the character(s) with the safe option:
+      string = ''
+      string = temp_string(1:found-1)//'_'//temp_string(found+Len_char_to_check:) ! replace not allowed character with underscore
+      found = INDEX(string, char_to_check)   ! intrinsic function
+      ! Save the new line for the next iteration:
+      temp_string = ''
+      temp_string = string
+   enddo
+
+end subroutine replace_character
+
+
+pure function lowercase(str) result(out)
+   ! Subroutine for making a string all lowercase, only handles ASCII or UTF-8
+   character(len=*), intent(in) :: str
+   character(len=len(str)) :: out
+   integer :: i, delta
+
+   delta = iachar('a') - iachar('A')
+   out = str
+
+   do i = 1, len(out)
+      if (out(i:i) >= 'A' .and. out(i:i) <= 'Z') then
+         out(i:i) = achar(iachar(out(i:i)) + delta)  ! convert uppercase letter into lowercase
+      end if
+   end do
+end function lowercase
+
+
+function to_lower(str) result(lower_str) ! old version
     character(len=*), intent(in) :: str
     character(len=len(str)) :: lower_str
     integer :: i, code
@@ -202,7 +348,7 @@ subroutine Count_columns_in_file(File_num, N, skip_lines)
 end subroutine Count_columns_in_file
 
 
-pure function number_of_columns(line)
+pure function number_of_columns_OLD(line) result(number_of_columns)
    integer :: number_of_columns
    character(*), intent(in) :: line
    integer i, n, toks
@@ -222,7 +368,26 @@ pure function number_of_columns(line)
       endselect
    enddo
    number_of_columns = number_of_columns + 1	! number of columns is by 1 more than number of spaces inbetween
-end function number_of_columns 
+end function number_of_columns_OLD
+
+
+pure function number_of_columns(line)
+   integer :: number_of_columns
+   character(*), intent(in) :: line
+   integer :: i
+   logical :: in_column
+
+   number_of_columns = 0
+   in_column = .false.
+   do i = 1, len(line)
+      if (line(i:i) == ' ' .or. line(i:i) == ACHAR(9)) then
+         in_column = .false.
+      else
+         if (.not.in_column) number_of_columns = number_of_columns + 1
+         in_column = .true.
+      endif
+   enddo
+end function number_of_columns
 
 
 subroutine Count_columns_in_file_OLD(File_num, N, skip_lines)
@@ -294,24 +459,40 @@ subroutine copy_file(file_to_copy, folder_copy_to, OS_ind, add_com)
    else ! assume linux
       command='cp '//trim(adjustl(file_to_copy))//' '//trim(adjustl(folder_copy_to))//' '//trim(adjustl(add_option))
    endif
-   CALL system(command)
+   CALL execute_command_line(command)
 end subroutine copy_file
 
 
 subroutine unix_unlimiting()	! set unlimited memory in UNIX systems, and set specific paths to MKL library (environment  specific routine!)
    character(200) command
    command='ulimit -s unlimited'
-   CALL system(command)
+   CALL execute_command_line(command)
    command='limit stacksize unlimited'
-   CALL system(command)
+   CALL execute_command_line(command)
    command='export LD_LIBRARY_PATH=/opt/intel/2011/lib/intel64:$LD_LIBRARY_PATH'
-   CALL system(command)
+   CALL execute_command_line(command)
    command='export LD_LIBRARY_PATH=/opt/products/mkl/11.0/mkl/lib/em64t:$LD_LIBRARY_PATH'
-   CALL system(command)
+   CALL execute_command_line(command)
 end subroutine unix_unlimiting
 
 
-subroutine Path_separator(path_sep)	! fine which path separator is used in your environment, it defines your OS 	(Windows vs Linux)
+subroutine Path_separator(path_sep)
+    CHARACTER(len=1), intent(out) :: path_sep   ! path separator
+    !-------------------------
+    character(len=1024) :: windir
+    integer :: stat
+
+    call get_environment_variable("WINDIR", windir, status=stat)
+
+    if (stat == 0) then ! Windows
+        path_sep = '\'
+    else                ! Not Windows
+        path_sep = '/'
+    endif
+end subroutine Path_separator
+
+
+subroutine Path_separator_OLD(path_sep)	! fine which path separator is used in your environment, it defines your OS 	(Windows vs Linux)
    CHARACTER(len=1), intent(out) :: path_sep
    CHARACTER(len = 100) :: path
    CALL get_environment_variable("PATH",path)
@@ -323,7 +504,7 @@ subroutine Path_separator(path_sep)	! fine which path separator is used in your 
        path_sep = ''
        print*, 'Path separator is not defined'	!Unknown OS
    endif 
-end subroutine Path_separator
+end subroutine Path_separator_OLD
 
 
 END MODULE Dealing_with_files

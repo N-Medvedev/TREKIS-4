@@ -359,14 +359,22 @@ end subroutine check_special_point
    else ! linear scale
       x_0 = FLOOR(x_start)
    endif
-!    print*, 'create_grid_1d', deg0, x_0
+
+   !print *, 'create_grid_1d:', deg0, x_0
+!    print *, 'create_grid_1d:'
+!    print *, 'x_start=', x_start
+!    print *, 'x_end  =', x_end
+!    print *, 'dx     =', dx
+!    print *, 'ind    =', ind
    
    if (ind == 1) then   ! log scale
       deg1 = find_order_of_number(x_end-1.0d-6)   ! function below
       x_1 = 10.0d0**deg1	! ending point of the grid
       x_1 = SIGN(x_1, x_end)
    else
-      x_1 = CEILING(x_end)
+      !print *, 'Before CEILING'
+      x_1 = CEILING(x_end, kind=8)
+      !print *, 'After CEILING', x_1
    endif
    
    ! Count how many grid points will be in such a grid:

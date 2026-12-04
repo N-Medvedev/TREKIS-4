@@ -123,7 +123,7 @@ subroutine event_electron_target_boundary(used_target, numpar, MC, Prtcl, NOP, M
    real(8) :: E_fermi1, E_fermi2, E_fermi
    integer :: target_ind, i, surf_ind, tar_ind1, tar_ind2, barr_type
    logical :: transmit
-   type(Emission_barrier), pointer :: Em_Barr1, Em_Barr2
+   type(Emission_barrier) :: Em_Barr1, Em_Barr2
    
    ! 1) Kinetic energy towards crossing the boundary:
    call define_normal_to_surface(used_target,  Prtcl, norm_to_surf, &
@@ -163,7 +163,7 @@ subroutine event_electron_target_boundary(used_target, numpar, MC, Prtcl, NOP, M
       Em_Barr1%Surf_bar = Em_Barr2%Surf_bar
       E_fermi1 = 0.0d0   ! Fetmi energy [eV]
    else
-      Em_Barr1 => used_target%Material(tar_ind1)%Surface_barrier  ! use 1st target
+      Em_Barr1 = used_target%Material(tar_ind1)%Surface_barrier  ! use 1st target
       ! Check if it is metal:
       if (used_target%Material(tar_ind1)%DOS%Egap < 0.1d0) then      ! metal, shift by the width of the filled band (Fermi energy)
          E_fermi1 = used_target%Material(tar_ind1)%DOS%E_VB_bottom   ! Fetmi energy [eV]
@@ -179,7 +179,7 @@ subroutine event_electron_target_boundary(used_target, numpar, MC, Prtcl, NOP, M
       Em_Barr2%Surf_bar = Em_Barr1%Surf_bar
       E_fermi2 = 0.0d0   ! Fetmi energy [eV]
    else
-      Em_Barr2 => used_target%Material(tar_ind2)%Surface_barrier  ! use 2d target
+      Em_Barr2 = used_target%Material(tar_ind2)%Surface_barrier  ! use 2d target
       if (used_target%Material(tar_ind2)%DOS%Egap < 0.1d0) then      ! metal, shift by the width of the filled band (Fermi energy)
          E_fermi2 = used_target%Material(tar_ind2)%DOS%E_VB_bottom   ! Fetmi energy [eV]
       else
@@ -351,7 +351,7 @@ subroutine event_electron_target_boundary(used_target, numpar, MC, Prtcl, NOP, M
 !     print*, 'Flight time:', Prtcl%ti, Prtcl%t_sc
 ! !    pause
    
-   nullify(Em_Barr1, Em_Barr2)
+   !nullify(Em_Barr1, Em_Barr2)
 end subroutine event_electron_target_boundary
 
 
