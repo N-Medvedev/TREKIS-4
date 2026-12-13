@@ -346,7 +346,8 @@ subroutine get_CDF(numpar, used_target, Err)
                enddo ! m = 1, Nsiz
                
 
-               allocate(sigma_EPLD(Nsiz), source = 0.0d0)   ! to start with
+               if (allocated(sigma_EPLD)) deallocate(sigma_EPLD)  ! make sure to start from empty
+               allocate(sigma_EPLD(Nsiz), source = 0.0d0)         ! to start with
 
                ! Combine valence CDF (at low energy) with the atomic one (at the high energy):
                do m = Nsiz, 1, -1   ! scan all energy grid points, starting from the top
