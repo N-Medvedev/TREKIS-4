@@ -13,7 +13,7 @@ use Dealing_with_files
 use Dealing_with_cdf_files
 use Dealing_with_EADL
 use Read_numerical_parameters, only: m_input_folder, read_num_pars, read_output_grid_coord, &
-                set_MD_step_grid, set_time_grid
+                set_MD_step_grid, set_time_grid, interprete_gnu_vs_py
 use Read_MD_parameters, only: read_supercell_parameters, set_atomic_coordinates, &
                 set_atomic_velocities, set_MD_potential
 use MD_general_tools, only: get_nearest_neighbors_list
@@ -1975,16 +1975,19 @@ subroutine read_mandatory_output(FN, File_name, numpar, count_lines, read_well, 
    type(Error_handling), intent(inout) :: Err	! error log
    !------------------------
    integer :: temp, Reason
-   character(200) :: Error_descript
+   character(200) :: Error_descript, temp_ch
 
    ! Which format to use for gnuplot figures:
-   read(FN,*,IOSTAT=Reason) numpar%gnupl%gnu_extension
+   !read(FN,*,IOSTAT=Reason) numpar%gnupl%gnu_extension
+   read(FN,'(a)',IOSTAT=Reason) temp_ch
    call read_file(Reason, count_lines, read_well)	! module "Dealing_with_files"
    if (.not. read_well) then
       write(Error_descript,'(a,i3)') 'In the file '//trim(adjustl(File_name))//' could not read line ', count_lines
       call Save_error_details(Err, 2, Error_descript)	! module "Objects"
       return
    endif
+   ! Interprete the plotting flags:
+   call interprete_gnu_vs_py(temp_ch, numpar.gnupl, numpar.py_plot)   ! module "Read_numerical_parameters"
 
    ! Does user require to printout DOS of materials?
    read(FN,*,IOSTAT=Reason) numpar%printout_DOS
@@ -2599,7 +2602,15 @@ subroutine set_defaults(used_target, bunch, numpar)
    numpar%t_quench_run = 0.0d0
 
    ! ::: OUTPUT DATA :::
-   numpar%gnupl%gnu_extension = 'png'
+   !numpar%gnupl%gnu_extension = 'png'
+   numpar%gnupl%do_gnuplot = .false.
+   numpar%gnupl%gnu_extension = "png"
+   numpar%gnupl%gnu_terminal = "pngcairo"
+   numpar%py_plot%do_python_figs = .true.
+   numpar%py_plot%do_python_videos = .true.
+   numpar%py_plot%fig_extension = "png"
+   numpar%py_plot%video_extension = "mp4"
+
    numpar%printout_DOS = .true.     ! printout DOS
    numpar%printout_MFPs = .true.    ! printout MFPs
    numpar%printout_ranges = .true.  ! printout Ranges

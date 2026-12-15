@@ -23,7 +23,7 @@ interface read_grid_from_file
 end interface read_grid_from_file
 
 ! private :: ! hides items not listed on public statement 
-public :: read_grid_from_file, read_output_grid_coord
+public :: read_grid_from_file, read_output_grid_coord, interprete_gnu_vs_py
 
 
 
